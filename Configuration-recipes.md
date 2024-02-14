@@ -2,8 +2,7 @@
 
 ```lua
 require("remote-nvim").setup({
-    local_client_config = {
-      callback = function (port, workspace_config)
+    client_callback = function (port, workspace_config)
         local cmd = ("wezterm cli set-tab-title --pane-id $(wezterm cli spawn nvim --server localhost:%s --remote-ui) %s")
           :format(port, ("'Remote: %s'"):format(workspace_config.host))
         vim.fn.jobstart(cmd, {
